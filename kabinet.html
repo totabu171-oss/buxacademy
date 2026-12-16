@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kabinet | BuxPro Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="mark.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<header>
+  <div class="nav wrap">
+    <a class="logo" href="index.html"><img src="mark.jpg" alt="">BUXPRO ACADEMY</a>
+    <div class="navr"><span class="who" id="who"></span><a class="btn o s" href="index.html">Bosh sahifa</a><button class="btn o s" id="out" hidden>Chiqish</button></div>
+  </div>
+</header>
+
+<main>
+  <section class="band hero">
+    <div class="wrap"><h1 id="htitle">Shaxsiy kabinet</h1><p class="lead" id="hlead">Guruhga yoziling, to'lovni tasdiqlating va darslarga shu yerdan kiring.</p></div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+
+      <div id="s-load" class="card narrow"><p class="muted" style="margin:0">Yuklanmoqda…</p></div>
+
+      <div id="s-nocfg" class="card narrow" hidden><h2>Tez orada</h2><p class="muted">Ro'yxatdan o'tish tizimi hali ishga tushirilmagan. Iltimos, keyinroq qayta kiring.</p></div>
+
+      <!-- Kirish / ro'yxatdan o'tish -->
+      <div id="s-auth" class="card narrow" hidden>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="t-login" aria-selected="true">Kirish</button>
+          <button class="tab" role="tab" id="t-reg" aria-selected="false">Ro'yxatdan o'tish</button>
+        </div>
+        <form id="f-auth" class="stack" novalidate>
+          <label>Email<input type="email" id="a-email" autocomplete="email" required></label>
+          <label>Parol<input type="password" id="a-pass" autocomplete="current-password" minlength="6" required></label>
+          <label id="a-pass2w" hidden>Parolni takrorlang<input type="password" id="a-pass2" autocomplete="new-password" minlength="6"></label>
+          <p class="err" id="a-err"></p>
+          <button class="btn w" id="a-go" type="submit">Kirish</button>
+          <button class="link" type="button" id="a-reset" style="justify-self:start">Parolni unutdingizmi?</button>
+        </form>
+        <div class="or" style="margin:18px 0">yoki</div>
+        <button class="btn o w" id="a-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
+          Google bilan kirish</button>
+      </div>
+
+      <!-- Profil va guruh tanlash -->
+      <form id="s-profile" class="card mid stack" hidden novalidate>
+        <div><h2>Ma'lumotlaringiz va guruh</h2><p class="muted" style="margin:0">To'lov tasdiqlangach, tanlagan guruhingiz darslari ochiladi.</p></div>
+        <div class="grid2">
+          <label>Ism va familiya<input id="p-name" autocomplete="name" maxlength="80" required></label>
+          <label>Telefon<input id="p-phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="30" required></label>
+        </div>
+        <label>Telegram username<input id="p-tg" placeholder="@username" maxlength="40"></label>
+        <fieldset style="border:0;padding:0;margin:0" class="stack">
+          <legend style="font-size:14px;font-weight:700;color:var(--soft);margin-bottom:8px">Guruhni tanlang</legend>
+          <div class="gopts" id="p-groups"></div>
+        </fieldset>
+        <p class="err" id="p-err"></p>
+        <div class="row"><button class="btn" type="submit" id="p-go">Davom etish</button><button class="btn o" type="button" id="p-cancel" hidden>Bekor qilish</button></div>
+      </form>
+
+      <!-- To'lov kutilmoqda -->
+      <div id="s-pending" class="mid stack" hidden>
+        <div class="card">
+          <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="w-group"></h2><span class="pill wait">To'lov kutilmoqda</span></div>
+          <div class="ginfo" id="w-ginfo"></div>
+          <ol class="steps">
+            <li><div><b>Kursni to'lang</b><div class="muted">Quyidagi kartaga <b id="w-price"></b> o'tkazing.</div></div></li>
+            <li><div><b>Chek skrinshotini yuboring</b><div class="muted">Skrinshotni Telegram'da <b id="w-tgname"></b> ga yuboring. Xabarga ismingiz va guruhingizni yozing: <b id="w-note"></b></div></div></li>
+            <li><div><b>Tasdiqni kuting</b><div class="muted">To'lov tasdiqlangach, shu sahifada darslaringiz ochiladi. Sahifani yangilab turing.</div></div></li>
+          </ol>
+        </div>
+        <div class="paybox">
+          <div class="lbl">Karta raqami</div>
+          <div class="cardno" id="w-card">—</div>
+          <div class="lbl" id="w-owner"></div>
+          <div class="row" style="margin-top:8px"><button class="btn s" id="w-copy" type="button">Raqamni nusxalash</button><a class="btn s" id="w-tg" target="_blank" rel="noopener">Telegram'da chek yuborish</a></div>
+        </div>
+        <div class="row"><button class="btn o s" id="w-refresh" type="button">Holatni tekshirish</button><button class="btn o s" id="w-edit" type="button">Ma'lumot yoki guruhni o'zgartirish</button></div>
+      </div>
+
+      <!-- Bloklangan -->
+      <div id="s-blocked" class="card narrow" hidden>
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">Kirish yopilgan</h2><span class="pill blk">Yopiq</span></div>
+        <p class="muted">Darslarga kirish vaqtincha yopilgan. Savollar bo'yicha Telegram orqali bog'laning.</p>
+        <a class="btn" id="b-tg" target="_blank" rel="noopener">Telegram'da yozish</a>
+      </div>
+
+      <!-- Kabinet -->
+      <div id="s-cab" class="stack" hidden>
+        <div class="card">
+          <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="c-group"></h2><span class="pill paid">Faol</span></div>
+          <div class="ginfo" id="c-ginfo"></div>
+          <div class="row" id="c-zoomw"></div>
+        </div>
+        <h2 style="margin:10px 0 0">Darslar</h2>
+        <div class="ledger" id="c-lessons"></div>
+        <p class="muted" id="c-empty" hidden>Darslar tez orada shu yerda paydo bo'ladi.</p>
+      </div>
+
+      <!-- Test -->
+      <div id="s-test" class="mid stack" hidden>
+        <button class="link" id="t-back" type="button" style="justify-self:start">← Darslarga qaytish</button>
+        <div><h2 id="t-title"></h2><p class="muted" id="t-sub" style="margin:0"></p></div>
+        <form id="t-form" class="stack"></form>
+        <div id="t-res" class="card" hidden></div>
+      </div>
+
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">BuxPro Academy · Darslar Zoom orqali</div></footer>
+<script type="module" src="kabinet.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin panel | BuxPro Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="mark.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<header>
+  <div class="nav wrap">
+    <a class="logo" href="index.html"><img src="mark.jpg" alt="">ADMIN PANEL</a>
+    <div class="navr"><span class="who" id="who"></span><button class="btn o s" id="out" hidden>Chiqish</button></div>
+  </div>
+</header>
+<main>
+  <section class="band">
+    <div class="wrap">
+      <div id="s-load" class="card narrow"><p class="muted" style="margin:0">Yuklanmoqda…</p></div>
+      <div id="s-nocfg" class="card narrow" hidden><h2>Firebase sozlanmagan</h2><p class="muted">firebase-config.js fayliga Firebase loyihangiz sozlamalarini qo'ying.</p></div>
+      <div id="s-auth" class="card narrow stack" hidden>
+        <h2>Admin panelga kirish</h2>
+        <p class="muted" style="margin:0">Faqat admin Google akkaunti bilan kirish mumkin.</p>
+        <button class="btn w" id="a-google">Google bilan kirish</button>
+        <p class="err" id="a-err"></p>
+      </div>
+      <div id="s-deny" class="card narrow stack" hidden>
+        <h2>Ruxsat yo'q</h2><p class="muted" style="margin:0">Bu akkaunt admin emas. Admin Google akkaunti bilan qayta kiring.</p>
+        <button class="btn o" id="d-out">Boshqa akkaunt bilan kirish</button>
+      </div>
+
+      <div id="s-app" hidden>
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab" data-t="req">So'rovlar<span class="n" id="n-req" hidden></span></button>
+          <button class="tab" data-t="stu">O'quvchilar</button>
+          <button class="tab" data-t="les">Darslar va testlar</button>
+          <button class="tab" data-t="res">Natijalar</button>
+          <button class="tab" data-t="grp">Guruhlar</button>
+          <button class="tab" data-t="set">To'lov sozlamalari</button>
+        </div>
+
+        <div id="p-req" class="stack">
+          <div><h2>Yangi so'rovlar</h2><p class="sub" style="margin:0">Telegram'da chek kelganda o'quvchini topib, "To'landi" tugmasini bosing. Shu zahoti unga darslar ochiladi.</p></div>
+          <div class="tbl"><table><thead><tr><th>O'quvchi</th><th>Aloqa</th><th>Guruh</th><th>Sana</th><th></th></tr></thead><tbody id="req-body"></tbody></table></div>
+          <p class="muted" id="req-empty" hidden>Hozircha yangi so'rov yo'q.</p>
+        </div>
+
+        <div id="p-stu" class="stack" hidden>
+          <div><h2>O'quvchilar</h2><p class="sub" style="margin:0">To'lov qilgan va yopilgan o'quvchilar. Guruhni almashtirish yoki kirishni yopish mumkin.</p></div>
+          <div class="tabs" id="stu-f"></div>
+          <div class="tbl"><table><thead><tr><th>O'quvchi</th><th>Aloqa</th><th>Guruh</th><th>Holat</th><th></th></tr></thead><tbody id="stu-body"></tbody></table></div>
+          <p class="muted" id="stu-empty" hidden>Bu guruhda hali o'quvchi yo'q.</p>
+        </div>
+
+        <div id="p-les" class="stack" hidden>
+          <div><h2>Darslar va testlar</h2><p class="sub" style="margin:0">Har bir guruh darslarini alohida qo'shasiz. Faqat shu guruhning to'lov qilgan o'quvchilari ko'radi.</p></div>
+          <div class="tabs" id="les-f"></div>
+          <form class="card stack" id="zoomf">
+            <h3 style="margin:0">Guruhning doimiy Zoom havolasi</h3>
+            <div class="grid2">
+              <label>Zoom havolasi<input id="z-link" placeholder="https://us06web.zoom.us/j/..."></label>
+              <label>Izoh (masalan, parol)<input id="z-note" placeholder="Parol: 1234"></label>
+            </div>
+            <div><button class="btn s" type="submit">Saqlash</button></div>
+          </form>
+          <div class="row" style="justify-content:space-between"><h3 style="margin:0">Darslar ro'yxati</h3><button class="btn s" id="les-add" type="button">+ Dars qo'shish</button></div>
+          <div class="ledger" id="les-list"></div>
+          <p class="muted" id="les-empty" hidden>Bu guruhga hali dars qo'shilmagan.</p>
+          <form class="card stack" id="lesf" hidden>
+            <h3 style="margin:0" id="lf-title">Dars</h3>
+            <div class="grid3">
+              <label>Dars raqami<input id="lf-n" type="number" min="1" max="200" required></label>
+              <label style="grid-column:span 2">Mavzu<input id="lf-t" maxlength="150" required></label>
+            </div>
+            <div class="grid3">
+              <label>Vaqti<input id="lf-w" placeholder="12-yanvar, 19:00"></label>
+              <label>Shu dars uchun Zoom (ixtiyoriy)<input id="lf-z" placeholder="https://..."></label>
+              <label>Dars yozuvi havolasi (ixtiyoriy)<input id="lf-v" placeholder="https://..."></label>
+            </div>
+            <label>Test savollari (ixtiyoriy)
+              <textarea id="lf-q" rows="10" placeholder="1. Buxgalteriya balansi nimani ko'rsatadi?
+A) Faqat daromadlarni
+B) Aktivlar, majburiyatlar va kapitalni *
+C) Faqat xarajatlarni
+
+2. Keyingi savol...
+A) ...
+B) ... *"></textarea></label>
+            <p class="muted" style="margin:-6px 0 0">Har savol raqam bilan, variantlar A), B), C) bilan boshlanadi. To'g'ri javob oxiriga * qo'ying.</p>
+            <p class="err" id="lf-err"></p>
+            <div class="row"><button class="btn" type="submit">Saqlash</button><button class="btn o" type="button" id="lf-cancel">Bekor qilish</button><button class="btn r" type="button" id="lf-del" hidden>O'chirish</button></div>
+          </form>
+        </div>
+
+        <div id="p-res" class="stack" hidden>
+          <div><h2>Test natijalari</h2></div>
+          <div class="tabs" id="res-f"></div>
+          <div class="tbl"><table><thead id="res-head"></thead><tbody id="res-body"></tbody></table></div>
+          <p class="muted" id="res-empty" hidden>Hali natija yo'q.</p>
+        </div>
+
+        <div id="p-grp" class="stack" hidden>
+          <div><h2>Guruhlar</h2><p class="sub" style="margin:0">Bu ma'lumotlar saytda va o'quvchi kabinetida ko'rinadi.</p></div>
+          <div class="grid3" id="grp-list"></div>
+        </div>
+
+        <form id="p-set" class="card stack mid" hidden style="margin:0">
+          <div><h2>To'lov sozlamalari</h2><p class="muted" style="margin:0">Karta raqami faqat ro'yxatdan o'tgan o'quvchilarga ko'rinadi.</p></div>
+          <label>Karta raqami<input id="s-card" inputmode="numeric" placeholder="8600 1234 5678 9012"></label>
+          <label>Karta egasi<input id="s-owner" placeholder="Abdumalik M."></label>
+          <label>Chek yuboriladigan Telegram<input id="s-tg" placeholder="@abdumalikq"></label>
+          <div><button class="btn" type="submit">Saqlash</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
