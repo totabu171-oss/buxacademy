@@ -343,7 +343,7 @@ function draw(map){
   box.textContent="";
   GROUPS.forEach(({id,name})=>{
     const g=map[id]||{},cap=g.capacity||10,left=Math.max(cap-(g.taken||0),0);
-    const c=document.createElement("div");c.className="grp";
+    const c=document.createElement("div");c.className="grp";box.appendChild(c);
     const add=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;c.appendChild(e);return e};
     add("div","gn",g.name||name);
     if(g.price)add("div","price",money(g.price));
